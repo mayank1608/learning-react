@@ -1,0 +1,79 @@
+1. Overall architecture
+
+                 React Application
+                        |
+                        v
+                 Login Component
+                        |
+                 POST /auth/login
+                        |
+                        v
+                  Backend API
+                  /         \
+          Invalid            Valid
+                              |
+                    Access Token / Cookie
+                              |
+                              v
+                         AuthProvider
+                              |
+                +-------------+-------------+
+                |                           |
+                v                           v
+         ProtectedRoute              Axios Client
+                |                           |
+         Check logged-in             Send credentials/
+           user/roles                access token
+                |
+        +-------+-------+
+        |               |
+      USER            ADMIN
+        |               |
+    /dashboard        /admin
+
+
+-----------------------------------------------------
+2. Authentication vs Authorization
+{
+  "id": 101,
+  "name": "Mayank",
+  "email": "mayank@example.com",
+  "role": "ADMIN"
+}
+Authentication verifies:
+Is this really Mayank?
+Authorization verifies:
+Mayank is authenticated.
+
+But can Mayank access /admin?
+
+role === ADMIN -> Yes
+role === USER  -> No
+
+-------------------------------------------
+3. Recommended project structure
+src/
+│
+├── api/
+│   └── apiClient.ts
+│
+├── auth/
+│   ├── AuthContext.tsx
+│   ├── ProtectedRoute.tsx
+│   └── RoleRoute.tsx
+│
+├── pages/
+│   ├── Login.tsx
+│   ├── Dashboard.tsx
+│   ├── Admin.tsx
+│   ├── Unauthorized.tsx
+│   └── NotFound.tsx
+│
+├── services/
+│   └── authService.ts
+│
+├── types/
+│   └── auth.types.ts
+│
+├── App.tsx
+└── main.tsx
