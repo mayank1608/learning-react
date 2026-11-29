@@ -13,3 +13,8 @@ class CategoryUpdate(BaseModel):
 class CategoryResponse(BaseModel):
     id: Optional[str] = None
     name: str
+
+class CategoryCreateResponse(BaseModel):
+    success: bool
+    message: str
+    data: CategoryResponse

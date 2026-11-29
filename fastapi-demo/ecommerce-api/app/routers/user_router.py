@@ -12,7 +12,7 @@ async def get_profile(
     current_user = Depends(get_current_user)
 ):
 
-    print('current_user')
+    print(f"current_user: {current_user}")
     return {
         "success": True,
         "data": current_user

@@ -1,20 +1,27 @@
 from fastapi import Depends
 from fastapi import HTTPException
-from fastapi.security import OAuth2PasswordBearer
+# from fastapi.security import OAuth2PasswordBearer
+
+
 from jose import jwt
 from bson import ObjectId
 
 from app.core.database import db
 from app.core.config import settings
 
-oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/api/v1/auth/login"
-)
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+security = HTTPBearer()
 
+# oauth2_scheme = OAuth2PasswordBearer(
+#     tokenUrl="/api/v1/auth/login"
+# )
 
 async def get_current_user(
-    token: str = Depends(oauth2_scheme)
+    # token: str = Depends(oauth2_scheme)
+    credentials: HTTPAuthorizationCredentials = Depends(security)
 ):
+    token = credentials.credentials
+
     
     print('current user called')
     try:
@@ -45,6 +52,8 @@ async def get_current_user(
         user = await db.users.find_one(
             {"_id": ObjectId(user_id)}
         )
+
+        user["_id"] = str(user["_id"])
 
         if not user:
             raise HTTPException(
